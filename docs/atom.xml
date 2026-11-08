@@ -5,13 +5,49 @@
   <icon>https://sh.alynx.one/images/Mikoto-Karon-White.webp</icon>
   <link rel="self" type="application/atom+xml" href="https://sh.alynx.one/atom.xml" />
   <link rel="alternate" type="text/html" href="https://sh.alynx.one/" />
-  <updated>2026-08-29T07:26:12.228Z</updated>
+  <updated>2026-11-08T12:28:40.478Z</updated>
   <id>https://sh.alynx.one/</id>
   <author>
     <name>Alynx Zhou</name>
     <email>alynx.zhou@gmail.com</email>
   </author>
   <generator uri="https://github.com/AlynxZhou/hikaru-generator-feed/" version="v2.5.2">Hikaru Generator Feed</generator>
+  <entry>
+    <title>关于 LTO-6 磁带机那些踩过的坑</title>
+    <link rel="alternate" type="text/html" href="https://sh.alynx.one/posts/About-LTO-6-Tape/" />
+    <id>https://sh.alynx.one/posts/About-LTO-6-Tape/</id>
+    <author>
+      <name>Alynx Zhou</name>
+      <email>alynx.zhou@gmail.com</email>
+    </author>
+    <published>2026-11-08T11:09:03.000Z</published>
+    <updated>2026-11-08T11:09:03.000Z</updated>
+    <summary type="html">
+      作为一个业余摄影和摄像，我逐渐意识到这是一个数据量只会增加不会减少的场景，虽然目前我的磁盘阵列还有充足的空间，但是总有一天会被视频填满。这种危机感在我购买了新的运动相机之后更加严峻，因为运动相机是一种无感录像的设备，不知不觉间，就会录下几十 GB 的录像。 如果你是个先天或后天的…
+    </summary>
+    <content type="html">
+      &lt;p&gt;作为一个业余摄影和摄像，我逐渐意识到这是一个数据量只会增加不会减少的场景，虽然目前我的磁盘阵列还有充足的空间，但是总有一天会被视频填满。这种危机感在我购买了新的运动相机之后更加严峻，因为运动相机是一种无感录像的设备，不知不觉间，就会录下几十 GB 的录像。&lt;/p&gt;
+&lt;p&gt;如果你是个先天或后天的杠精，你可能会问为什么不把不重要的视频删掉，次要的原因是你永远不知道哪些记录是重要的，照片或者视频这种东西往往在当时并没觉得有什么不同，但过了几年再看到才会唤醒你当初的记忆。但主要的原因是，如果要筛选出不重要的视频，势必要把全部的视频都看一眼才能决定，但是把我积攒的视频全部看一遍所花的时间按照时薪换算的话，足够我买更多的存储设备来一股脑把视频丢进去了。因此寻求一些冷存储方案用作归档势在必行。&lt;/p&gt;
+&lt;p&gt;不考虑成本的话，最简单的方案是买机械硬盘，插在电脑上，把冷数据复制进去，然后拔下来妥善存放，但是拜 AI 所赐，当初我 1500 一块购入的 HC550，现在已经涨价到 5000 一块了，我其实并不是心疼钱，但是我觉得这个价格还买的话有点冒傻气。既然这样，那只能考虑购入磁带机。长话短说，磁带机是个给企业用户设计的玩意，因此价格也不便宜，想买新的磁带机需要准备五位数以上的预算，但是像很多企业级设备一样，企业是会定期更新换代硬件的，而且通常这些设备只是到期了而不是出现了故障或者寿命用尽，那么购买企业淘汰下来的前几代磁带机价格只要几千块。目前能买到最新的企业淘汰下来的磁带机是第六代 LTO-6，价格则根据型号的不同有所区别。&lt;/p&gt;
+&lt;p&gt;首先磁带机分为内置和外置两种，内置的就如同光驱，没有自己的散热和电源，需要使用你的电脑机箱光驱位和电源的大 4D 接口，但是一般来说现在的个人电脑都没有光驱位，外置磁带机本质上是给内置磁带机搭配了风扇电源之后套了个壳，因此可以使用电饭锅线供电，外置磁带机一般会比内置磁带机贵一点。然后数据接口又分为 SAS 接口和 FC 光纤接口，对于家用电脑，一般需要一张 HBA 直通卡，把 PCI-E 转换成 SAS 或者 FC 光纤，SAS 磁带机一般会比 FC 磁带机贵一点。但是考虑到我的目的是数据，而非 DIY，所以我直接选择了方便的外置 SAS 磁带机，我购买的是 HP 生产的 LTO-6，花费 3200 元。还有一种叫做磁带库的设备，就是包含磁带机、磁带架和机械臂，可以直接远程控制机械臂替你选择和加载磁带，我相信大部分个人用户是不需要这个的。顺带一提，磁带机不管是风扇还是磁带的噪音都很明显，因此不建议放在卧室。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/posts/About-LTO-6-Tape/1.jpg&quot; alt=&quot;&quot;&gt;&lt;/p&gt;
+&lt;p&gt;一张 LTO-6 的磁带容量是 2.5 TB，全新的磁带大概 300 一张，当然也有非常便宜的二手货，不过磁带是个怕灰尘怕发霉的东西，所以我建议不要图便宜选状况特别差的磁带。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/posts/About-LTO-6-Tape/2.jpg&quot; alt=&quot;&quot;&gt;&lt;/p&gt;
+&lt;p&gt;到手以后的第一个坑是华硕的主板给的，我的 NAS 的 PCI-E x16 插槽刚好空着，我就把 HBA 卡插在上面，然后连接磁带机，开机。我的 NAS 是放在外屋的，需要接显示器 debug 的时候我得把它搬到屋子里面。我一开始心想加个外设而已不需要接显示器测试吧，结果按了电源之后，等了很久，通过 SSH 一直连不上去，显然是没能进系统。于是我不得不把这两个铁疙瘩搬进屋里接上显示器，但是接上显示器就正常的启动进系统了。我以为是偶发现象，就又把它们搬回去，结果累的气喘吁吁不说，搬回去又启动不了了。我又重新把它们搬进来，思考会不会是当核显输出没有接显示器的时候，BIOS 就傻乎乎的认为 PCI-E x16 插槽的设备一定是独立显卡？但是我在 BIOS 里设置了 IGFX 优先，我又尝试打开 IGFX Multi-Monitor，但是不接显示器还是启动不了。我又想那我把 PCI-E 拆分打开好了，反正 HBA 卡是 x8 的，打开拆分的时候，BIOS 就会预设这个插槽不是显卡。然后果然这样就能启动了！但是玄学的事情还在继续发生，我又尝试把 PCI-E 拆分关掉，我以为这样肯定起不来，结果居然还是正常启动了！甚至我把视频输出设备设置为 PCI-E 优先，还是没有任何问题。所以华硕你告诉我为什么我刚插上 HBA 卡的时候启动不了？我只能认为是 BIOS 现在认识了这张卡所以不会把它当作显卡了。&lt;/p&gt;
+&lt;p&gt;以下的内容都是软件相关的，如果你是 Windows 用户，看到这里可以不用继续看了，因为我只打算在 Linux 下使用磁带机，后续内容对 Windows 用户应该是没什么帮助。由于现在 AI 实在是太方便了，我只打算简单记录一下遇到的坑和解决方案，不打算记录具体的命令和使用方法，毕竟这些我也是直接问 AI 的……&lt;/p&gt;
+&lt;p&gt;然后就是关于如何在磁带上存储数据的问题了，我们要时刻牢记磁带是一个顺序存储的设备，和硬盘不一样，磁带是需要一点一点卷到位置才可以操作，因此是没有什么随机读写性能的，相比之下即使是机械硬盘，寻道的速度也要快很多。（翻译成人话就是假如你看电影，从头看到尾对于磁带来说问题不大，但你想拖进度条，那就相当麻烦了。）由于同样的原因，磁带只适合追加内容，如果你说你想删除某个内容，然后用新的内容填写空白部分，那问题就相当复杂了。好在我的需求是把以前的视频归档到磁带上，没有删除的情况。&lt;/p&gt;
+&lt;p&gt;传统的方案就是使用 tar，或者不如说 tar 本身就是给磁带设计的。使用 tar 的情况下磁带是个没有文件系统的裸设备，而 tar 也是个没有索引的格式，文件在 tar 包里面是以 文件头/文件内容/文件头/文件内容 的方式顺序存放的，也就是说你要查找一个文件，必须从头开始读一遍 tar 包才能找到。稍微好一点的是磁带支持一个叫做 file mark 的功能，对于 tar 来说，可以理解为每次向磁带里追加都是写一个新的 tar 包，tar 包之间以 file mark 分割，然后可以直接让磁带机卷到某个 tar 包的位置，再开始读取，虽然定位 tar 包里的某个文件还是要读一遍这个 tar 包，但比起从头开始读要好太多了。但这个方案的问题就是你需要自己维护一个索引，记录某些文件存在某个磁带的某个 tar 包里，但是我为了从相机导出时候方便，我的不同相机的照片视频都是以相机的组织方式存的，也就是说结构各不相同，我实在是觉得设计一个合适的归档和索引方案的难度太大，所以没有采用这种方式。&lt;/p&gt;
+&lt;p&gt;另一种方案是使用 LTFS，这是一种给 LTO-4 之后的磁带设计的文件系统，因此支持索引和目录，使用的时候可以像其他文件系统一样挂载之后操作（其实就是 FUSE），因为有索引和目录，就不需要自己维护索引了。不过虽然是文件系统，还是受到磁带顺序存储的限制，连续读取文件时，最好按照写入的顺序进行，以避免花费大量时间在卷磁带上。&lt;/p&gt;
+&lt;p&gt;LTFS 是一个开放标准，因此有开源实现以及各家磁带制造商的实现，本着对各家制造商的不信任，我选择了 GitHub 上的开源实现。顺便提一嘴，看来磁带机在 Arch Linux 的用户群里也是个相当小众的设备，&lt;code&gt;ltfs&lt;/code&gt; 只有 AUR 包，如果你不用 &lt;code&gt;ltfs&lt;/code&gt; 而是使用 tar，那么用来直接操纵裸的磁带的 &lt;code&gt;mt-st&lt;/code&gt; 也在 AUR 里面（比如卷带或者擦除）。使用 LTFS 的时候我遇到的坑也不少，首先就是这个开源实现需要支持各个厂家的磁带机，虽然 LTO 是个公开标准，但经常会有 IBM 机器的某个指令在 HP 的机器上表现有差别的情况，然后偶尔 LTFS 就会出现搞了这家坏了那家的情况。我尝试打包了 git 版和稳定版，结果每一个对于 HP 的机器都有一些适配问题，好在社区发现问题并修复的速度相当迅速，只是这样就得在打包时手动 backport 补丁了。好吧，这对于我来说也算是老本行了。然后我插入一张新磁带进去，打算格式化成 LTFS，解决了前面说的 HP 机器的适配问题之后，又遇到一个问题是 &lt;code&gt;mkltfs&lt;/code&gt; 因为在磁带上找不到 End-of-Data 标记而拒绝格式化，拜托，我这是新磁带，没有 Data，当然也就没有 End-of-Data 了。我查了一下 issue，说可以通过加 &lt;code&gt;--force&lt;/code&gt;，或者 erase 一遍磁带来解决。我的经验是一般不要给命令加 &lt;code&gt;--force&lt;/code&gt;，于是我直接执行了 erase，没想到这个擦除真的是给整个磁带物理过一遍……而且还不能取消。我问 GPT 通常要多久，它告诉我一般要几个小时，只能等它结束了。不过好在结束之后就可以顺利格式化和顺利挂载了。&lt;/p&gt;
+&lt;p&gt;我以 &lt;code&gt;eject&lt;/code&gt; 参数挂载了 LTFS，这个的作用是当你卸载 LTFS 的时候，LTFS 会在完成回写之后自动弹出磁带。这还是很有必要的，因为 LTFS 作为一个文件系统需要更新元数据，而磁带这种介质，更新起来显然需要花费更多时间。因此即使你已经卸载了 LTFS，有可能磁带还没写完，此时弹出磁带的话，就会破坏掉文件系统。因此最好的办法是等 LTFS 给你弹出磁带。&lt;/p&gt;
+&lt;p&gt;GPT 建议我在弹出磁带之后，重新装载磁带，并检查一遍磁带和硬盘上的数据的校验和是否一致。它建议我使用 b3sum，因为这个算法比 sha256sum 更快，并且有多线程优化。一开始我还没有意识到这是个坑，直到我开始检查复制进磁带的文件的校验和时觉得不对劲：我出门买菜之前就在计算的视频文件，买菜回来还没有计算完同一个文件！LTO-6 的顺序读写速度能达到 150 M/s，不应该花这么长时间的！在我做饭的时候，我突然意识到磁带机的声音不对：既然是顺序读取，那应该一直响，但是我听到的声音却是一阵一阵的。我突然想到刚才 GPT 说的多线程优化这几个字，不会是因为 b3sum 对文件进行了多线程分块读取，结果磁带机被迫开始左右横跳吧！查了一下果然，b3sum 默认使用 &lt;code&gt;mmap&lt;/code&gt; 加载文件，然后多线程分块处理。哎呀！不是说你把文件映射成内存它就真的会变成内存了！于是我添加了 &lt;code&gt;--no-mmap&lt;/code&gt; 参数让它单线程处理文件，结果速度反而正常了！真是哭笑不得！&lt;/p&gt;
+
+    </content>
+    <category term="计算机" label="计算机" scheme="https://sh.alynx.one/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA/" />
+    <category term="计算机" label="计算机" scheme="https://sh.alynx.one/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA/" />
+    <category term="磁带机" label="磁带机" scheme="https://sh.alynx.one/tags/%E7%A3%81%E5%B8%A6%E6%9C%BA/" />
+    <category term="LTO-6" label="LTO-6" scheme="https://sh.alynx.one/tags/LTO-6/" />
+  </entry>
   <entry>
     <title>OpenWrt 的 dnsmasq 和 odhcpd 可能存在冲突</title>
     <link rel="alternate" type="text/html" href="https://sh.alynx.one/posts/OpenWrt-dnsmasq-odhcpd-Conflict/" />
@@ -1424,209 +1460,5 @@ HDMI-A-2: disconnected
     <category term="网络" label="网络" scheme="https://sh.alynx.one/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E7%BD%91%E7%BB%9C/" />
     <category term="网络" label="网络" scheme="https://sh.alynx.one/tags/%E7%BD%91%E7%BB%9C/" />
     <category term="Tailscale" label="Tailscale" scheme="https://sh.alynx.one/tags/Tailscale/" />
-  </entry>
-  <entry>
-    <title>Node 的 http.request() 需要对 response 进行错误处理</title>
-    <link rel="alternate" type="text/html" href="https://sh.alynx.one/posts/Node-HTTP-Request-Needs-to-Handle-Response-Error/" />
-    <id>https://sh.alynx.one/posts/Node-HTTP-Request-Needs-to-Handle-Response-Error/</id>
-    <author>
-      <name>Alynx Zhou</name>
-      <email>alynx.zhou@gmail.com</email>
-    </author>
-    <published>2024-01-03T07:21:05.000Z</published>
-    <updated>2024-01-03T07:21:05.000Z</updated>
-    <summary type="html">
-      &lt;p&gt;我发现有些时候 Telegram bot 很适合用来 host 一些我自己要用的服务，因为只要通过手机上的聊天框就可以控制了，不需要我自己写一些什么后台页面。为了让构建和安装一个新 bot 的过程尽量简单，我自己用 Node 写了一个 &lt;a href=&quot;https://github.com/AlynxZhou/azbot-telegram/&quot; target=&quot;_blank&quot; rel=&quot;external nofollow noreferrer noopener&quot;&gt;没有外部依赖的 Telegram bot 框架&lt;/a&gt;。完全使用 Node 自带的模块比较麻烦的一点就是你需要自己基于 &lt;code&gt;http.request()&lt;/code&gt; 进行封装，因为原版基于 &lt;code&gt;EventEmitter&lt;/code&gt; 的接口写起来实在是太复杂了。&lt;/p&gt;
-
-    </summary>
-    <content type="html">
-      &lt;p&gt;我发现有些时候 Telegram bot 很适合用来 host 一些我自己要用的服务，因为只要通过手机上的聊天框就可以控制了，不需要我自己写一些什么后台页面。为了让构建和安装一个新 bot 的过程尽量简单，我自己用 Node 写了一个 &lt;a href=&quot;https://github.com/AlynxZhou/azbot-telegram/&quot; target=&quot;_blank&quot; rel=&quot;external nofollow noreferrer noopener&quot;&gt;没有外部依赖的 Telegram bot 框架&lt;/a&gt;。完全使用 Node 自带的模块比较麻烦的一点就是你需要自己基于 &lt;code&gt;http.request()&lt;/code&gt; 进行封装，因为原版基于 &lt;code&gt;EventEmitter&lt;/code&gt; 的接口写起来实在是太复杂了。&lt;/p&gt;
-&lt;a id=&quot;more&quot;&gt;&lt;/a&gt;&lt;p&gt;把 &lt;code&gt;http.request()&lt;/code&gt; 封装成 Promise 比一般的 API 要难一点，但也不是完全做不到，比如 &lt;a href=&quot;https://nodejs.org/api/http.html#httprequestoptions-callback&quot; target=&quot;_blank&quot; rel=&quot;external nofollow noreferrer noopener&quot;&gt;官方文档上的示例代码&lt;/a&gt; 是这样写的（复制这么长一段不是我要占字数而是我真的被它坑了）：&lt;/p&gt;
-&lt;figure data-raw=&quot;import http from &#039;node:http&#039;;
-import { Buffer } from &#039;node:buffer&#039;;
-
-const postData = JSON.stringify({
-  &#039;msg&#039;: &#039;Hello World!&#039;,
-});
-
-const options = {
-  hostname: &#039;www.google.com&#039;,
-  port: 80,
-  path: &#039;/upload&#039;,
-  method: &#039;POST&#039;,
-  headers: {
-    &#039;Content-Type&#039;: &#039;application/json&#039;,
-    &#039;Content-Length&#039;: Buffer.byteLength(postData),
-  },
-};
-
-const req = http.request(options, (res) =&gt; {
-  console.log(`STATUS: ${res.statusCode}`);
-  console.log(`HEADERS: ${JSON.stringify(res.headers)}`);
-  res.setEncoding(&#039;utf8&#039;);
-  res.on(&#039;data&#039;, (chunk) =&gt; {
-    console.log(`BODY: ${chunk}`);
-  });
-  res.on(&#039;end&#039;, () =&gt; {
-    console.log(&#039;No more data in response.&#039;);
-  });
-});
-
-req.on(&#039;error&#039;, (e) =&gt; {
-  console.error(`problem with request: ${e.message}`);
-});
-
-// Write data to request body
-req.write(postData);
-req.end();
-&quot; data-info=&quot;language-JavaScript&quot; data-lang=&quot;JavaScript&quot; class=&quot;code-block&quot;&gt;&lt;pre class=&quot;code&quot;&gt;&lt;code class=&quot;language-JavaScript&quot;&gt;import http from &#039;node:http&#039;;
-import { Buffer } from &#039;node:buffer&#039;;
-
-const postData = JSON.stringify({
-  &#039;msg&#039;: &#039;Hello World!&#039;,
-});
-
-const options = {
-  hostname: &#039;www.google.com&#039;,
-  port: 80,
-  path: &#039;/upload&#039;,
-  method: &#039;POST&#039;,
-  headers: {
-    &#039;Content-Type&#039;: &#039;application/json&#039;,
-    &#039;Content-Length&#039;: Buffer.byteLength(postData),
-  },
-};
-
-const req = http.request(options, (res) =&amp;gt; {
-  console.log(`STATUS: ${res.statusCode}`);
-  console.log(`HEADERS: ${JSON.stringify(res.headers)}`);
-  res.setEncoding(&#039;utf8&#039;);
-  res.on(&#039;data&#039;, (chunk) =&amp;gt; {
-    console.log(`BODY: ${chunk}`);
-  });
-  res.on(&#039;end&#039;, () =&amp;gt; {
-    console.log(&#039;No more data in response.&#039;);
-  });
-});
-
-req.on(&#039;error&#039;, (e) =&amp;gt; {
-  console.error(`problem with request: ${e.message}`);
-});
-
-// Write data to request body
-req.write(postData);
-req.end();
-&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
-&lt;p&gt;那对于一个 POST 请求，我就可以这样封装：&lt;/p&gt;
-&lt;figure data-raw=&quot;import * as http from &amp;quot;node:http&amp;quot;;
-import {Buffer} from &amp;quot;node:buffer&amp;quot;;
-const post = (url, body, headers = {}) =&gt; {
-  const opts = {
-    &amp;quot;method&amp;quot;: &amp;quot;POST&amp;quot;,
-    &amp;quot;timeout&amp;quot;: 1500,
-    &amp;quot;headers&amp;quot;: {}
-  };
-  for (const [k, v] of Object.entries(headers)) {
-    opts[&amp;quot;headers&amp;quot;][k.toLowerCase()] = v;
-  }
-  if (!(isBuffer(body) || isString(body))) {
-    body = JSON.stringify(body);
-    opts[&amp;quot;headers&amp;quot;][&amp;quot;content-type&amp;quot;] = &amp;quot;application/json&amp;quot;;
-    opts[&amp;quot;headers&amp;quot;][&amp;quot;content-length&amp;quot;] = `${Buffer.byteLength(body)}`;
-  }
-  return new Promise((resolve, reject) =&gt; {
-    const req = http.request(url, opts, (res) =&gt; {
-      const chunks = [];
-      res.on(&amp;quot;data&amp;quot;, (chunk) =&gt; {
-	chunks.push(chunk);
-      });
-      res.on(&amp;quot;end&amp;quot;, () =&gt; {
-	resolve(Buffer.concat(chunks));
-      });
-    });
-    req.on(&amp;quot;error&amp;quot;, reject);
-    req.write(body);
-    req.end();
-  });
-};
-&quot; data-info=&quot;language-JavaScript&quot; data-lang=&quot;JavaScript&quot; class=&quot;code-block&quot;&gt;&lt;pre class=&quot;code&quot;&gt;&lt;code class=&quot;language-JavaScript&quot;&gt;import * as http from &quot;node:http&quot;;
-import {Buffer} from &quot;node:buffer&quot;;
-const post = (url, body, headers = {}) =&amp;gt; {
-  const opts = {
-    &quot;method&quot;: &quot;POST&quot;,
-    &quot;timeout&quot;: 1500,
-    &quot;headers&quot;: {}
-  };
-  for (const [k, v] of Object.entries(headers)) {
-    opts[&quot;headers&quot;][k.toLowerCase()] = v;
-  }
-  if (!(isBuffer(body) || isString(body))) {
-    body = JSON.stringify(body);
-    opts[&quot;headers&quot;][&quot;content-type&quot;] = &quot;application/json&quot;;
-    opts[&quot;headers&quot;][&quot;content-length&quot;] = `${Buffer.byteLength(body)}`;
-  }
-  return new Promise((resolve, reject) =&amp;gt; {
-    const req = http.request(url, opts, (res) =&amp;gt; {
-      const chunks = [];
-      res.on(&quot;data&quot;, (chunk) =&amp;gt; {
-	chunks.push(chunk);
-      });
-      res.on(&quot;end&quot;, () =&amp;gt; {
-	resolve(Buffer.concat(chunks));
-      });
-    });
-    req.on(&quot;error&quot;, reject);
-    req.write(body);
-    req.end();
-  });
-};
-&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
-&lt;p&gt;反正流程无非是创建 request，然后在 response 里面收集 data 到 buffer，然后处理 request 的 error，再把 body 写到 request 里面。看起来很简单毕竟官方文档也这么写的对吧！然后就掉进坑里了。&lt;/p&gt;
-&lt;p&gt;我的 Telegram bot 设置是要不停通过 HTTP 轮询获取更新，为了保证能一直轮询下去，就要在遇到错误的时候 catch 住简单处理，然后继续进行下次轮询。但明明我已经在可能出现错误的时候都处理了，bot 还是会在跑了几天以后遇到错误（通常是 &lt;code&gt;read ETIMEOUT&lt;/code&gt;）然后完全停住，只能手动重启。我对此绞尽脑汁，但是想不出哪里有问题，同时因为这个要 bot 跑一段时间才能复现，也很难 debug，我甚至手动打了 log 来看是轮询停住了还是轮询没有停但却一直得到空的结果，实际证明是遇到错误停住了，但我不是已经进行错误处理了吗？&lt;/p&gt;
-&lt;p&gt;这个问题实在是找不到什么参考，我尝试了一些没有意义的办法，最后差点去翻什么 axios 之类的代码看他们如何解决的了。不过我在此之前想了一下，会不会是因为不仅要写 &lt;code&gt;req.on(&quot;error&quot;, reject);&lt;/code&gt;，还要写 &lt;code&gt;res.on(&quot;error&quot;, reject);&lt;/code&gt; 来处理 response 的错误，否则 Node 就会直接把相关的错误抛出来停掉？其实我心里觉得不太可能，毕竟 &lt;strong&gt;示例代码里根本都没有写这句&lt;/strong&gt;，但我还是本着没办法的办法写上去了：&lt;/p&gt;
-&lt;figure data-raw=&quot;diff --git a/azbot-telegram/bot-utils.js b/azbot-telegram/bot-utils.js
-index 42e002e..f90a8eb 100644
---- a/azbot-telegram/bot-utils.js
-+++ b/azbot-telegram/bot-utils.js
-@@ -360,13 +360,13 @@ const post = (url, body, headers = {}) =&gt; {
-   return new Promise((resolve, reject) =&gt; {
-     const req = https.request(url, opts, (res) =&gt; {
-       const chunks = [];
-+      res.on(&amp;quot;error&amp;quot;, reject);
-       res.on(&amp;quot;data&amp;quot;, (chunk) =&gt; {
-         chunks.push(chunk);
-       });
-       res.on(&amp;quot;end&amp;quot;, () =&gt; {
-         resolve(Buffer.concat(chunks));
-       });
-     });
-     req.on(&amp;quot;error&amp;quot;, reject);
-     req.write(body);
-&quot; data-info=&quot;language-patch&quot; data-lang=&quot;patch&quot; class=&quot;code-block&quot;&gt;&lt;pre class=&quot;code&quot;&gt;&lt;code class=&quot;language-patch&quot;&gt;diff --git a/azbot-telegram/bot-utils.js b/azbot-telegram/bot-utils.js
-index 42e002e..f90a8eb 100644
---- a/azbot-telegram/bot-utils.js
-+++ b/azbot-telegram/bot-utils.js
-@@ -360,13 +360,13 @@ const post = (url, body, headers = {}) =&amp;gt; {
-   return new Promise((resolve, reject) =&amp;gt; {
-     const req = https.request(url, opts, (res) =&amp;gt; {
-       const chunks = [];
-+      res.on(&quot;error&quot;, reject);
-       res.on(&quot;data&quot;, (chunk) =&amp;gt; {
-         chunks.push(chunk);
-       });
-       res.on(&quot;end&quot;, () =&amp;gt; {
-         resolve(Buffer.concat(chunks));
-       });
-     });
-     req.on(&quot;error&quot;, reject);
-     req.write(body);
-&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
-&lt;p&gt;然后问题就神奇的解！决！了！我的 bot 连续跑了十天半个月也没有挂，我心里这个气啊，为什么官方文档里的示例一点没提到要对 response 的 error 事件进行处理呢？甚至在网上也很难找到相关的信息，我推测是大部分人并不从头自己封装 HTTP 模块而是直接使用现成的库比如 axios，然后可能有人发现过这问题就简单地给 axios 提了这么一个 fix，就再也没人提起过这件事了。总之还是希望官方文档能更新一下示例代码吧。&lt;/p&gt;
-
-    </content>
-    <category term="计算机" label="计算机" scheme="https://sh.alynx.one/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA/" />
-    <category term="编程" label="编程" scheme="https://sh.alynx.one/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E7%BC%96%E7%A8%8B/" />
-    <category term="JavaScript" label="JavaScript" scheme="https://sh.alynx.one/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E7%BC%96%E7%A8%8B/JavaScript/" />
-    <category term="JavaScript" label="JavaScript" scheme="https://sh.alynx.one/tags/JavaScript/" />
   </entry>
 </feed>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://sh.alynx.one/posts/About-LTO-6-Tape/</loc>
+    <lastmod>2026-11-08T11:09:03.000Z</lastmod>
+  </url>
+  <url>
     <loc>https://sh.alynx.one/posts/OpenWrt-dnsmasq-odhcpd-Conflict/</loc>
     <lastmod>2026-08-29T07:25:54.000Z</lastmod>
   </url>
@@ -501,12 +505,12 @@
     <lastmod>2020-08-24T01:20:00.000Z</lastmod>
   </url>
   <url>
-    <loc>https://sh.alynx.one/about/</loc>
-    <lastmod>2023-10-11T16:41:00.000Z</lastmod>
-  </url>
-  <url>
     <loc>https://sh.alynx.one/Undefined-Script-Works/</loc>
     <lastmod>2018-04-04T00:15:40.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sh.alynx.one/about/</loc>
+    <lastmod>2023-10-11T16:41:00.000Z</lastmod>
   </url>
   <url>
     <loc>https://sh.alynx.one/</loc>
@@ -848,6 +852,9 @@
     <loc>https://sh.alynx.one/tags/Wayland/</loc>
   </url>
   <url>
+    <loc>https://sh.alynx.one/tags/%E7%A3%81%E5%B8%A6%E6%9C%BA/</loc>
+  </url>
+  <url>
     <loc>https://sh.alynx.one/tags/%E7%94%B5%E5%BD%B1/</loc>
   </url>
   <url>
@@ -942,6 +949,9 @@
   </url>
   <url>
     <loc>https://sh.alynx.one/tags/kmsvnc/</loc>
+  </url>
+  <url>
+    <loc>https://sh.alynx.one/tags/LTO-6/</loc>
   </url>
   <url>
     <loc>https://sh.alynx.one/tags/MacBook/</loc>
