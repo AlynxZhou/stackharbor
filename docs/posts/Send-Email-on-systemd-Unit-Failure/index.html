@@ -10,7 +10,7 @@
     <meta name="author" content="Alynx Zhou">
     <meta name="description" content="出门在外的时候，我依赖 headscale 访问家里的设备，但是 headscale 在每次更新后经常会弃用一些配置项，如果它检测到配置文件里仍然有这些配置文件，就会启动失败。为了避免出门在外的时候发现连不上家里，我觉得有必要利用 systemd 进行提醒，以便尽快处理。 传统的方式是通过邮件提醒，……">
     <meta name="keywords" content="Linux, systemd">
-    <meta name="generator" content="Hikaru v1.21.4">
+    <meta name="generator" content="Hikaru v1.21.5">
     <meta name="color-scheme" content="light dark">
     <meta property="og:site_name" content="喵's StackHarbor">
     <meta property="og:title" content="在 systemd 服务失败时发送邮件">
@@ -583,4 +583,4 @@ OnFailure=email-notification@%n.service
 
   </body>
 </html>
-<!-- Page built by Hikaru v1.21.4 at 2026-11-08T12:28:40.473Z. -->
+<!-- Page built by Hikaru v1.21.5 at 2026-11-26T09:42:56.222Z. -->
