@@ -134,7 +134,7 @@ tags:
 
 但是更坑的是，如果 `display-fill-column-indicator` 检测到你给 box-drawing characters 设置了 default 之外的 font face，它会回退到短竖线！我不知道这个设计除了给我添麻烦还有什么用，但总之必须强制指定它用 box-drawing characters 里的竖线而非短竖线：
 
-``
+```
 ;; HACK: `display-fill-column-indicator` uses ASCII `|` when it finds the
 ;; box-drawing character cannot be drawn with the default font. This is silly.
 (setq-default display-fill-column-indicator-character ?│)

@@ -453,12 +453,12 @@
                 (set-face-attribute 'fill-column-indicator nil :family "Menlo"))))
 </code></pre></figure>
 <p>但是更坑的是，如果 <code>display-fill-column-indicator</code> 检测到你给 box-drawing characters 设置了 default 之外的 font face，它会回退到短竖线！我不知道这个设计除了给我添麻烦还有什么用，但总之必须强制指定它用 box-drawing characters 里的竖线而非短竖线：</p>
-<p>``
-;; HACK: <code>display-fill-column-indicator</code> uses ASCII <code>|</code> when it finds the
+<figure data-raw=";; HACK: `display-fill-column-indicator` uses ASCII `|` when it finds the
 ;; box-drawing character cannot be drawn with the default font. This is silly.
-(setq-default display-fill-column-indicator-character ?│)</p>
-<figure data-raw="
-" class="code-block"><pre class="code"><code>
+(setq-default display-fill-column-indicator-character ?│)
+" class="code-block"><pre class="code"><code>;; HACK: `display-fill-column-indicator` uses ASCII `|` when it finds the
+;; box-drawing character cannot be drawn with the default font. This is silly.
+(setq-default display-fill-column-indicator-character ?│)
 </code></pre></figure>
 
     </main>
@@ -641,4 +641,4 @@
 
   </body>
 </html>
-<!-- Page built by Hikaru v1.21.5 at 2026-12-09T02:01:09.178Z. -->
+<!-- Page built by Hikaru v1.21.5 at 2026-12-09T02:03:43.886Z. -->
