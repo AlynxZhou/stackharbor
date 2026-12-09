@@ -304,7 +304,7 @@
           <i class="bi bi-calendar-check"></i><span><time class="post-full-datetime" title="post-created" itemprop="dateCreated datePublished" datetime="2022-02-20T12:53:00.000Z">2022-02-20 周日 20:53:00 GMT+8</time></span>
         </div>
         <div class="post-updated meta-block">
-          <i class="bi bi-calendar-plus"></i><span><time class="post-full-datetime" title="post-updated" itemprop="dateUpdated" datetime="2022-02-26T01:51:25.000Z">2022-02-26 周六 09:51:25 GMT+8</time></span>
+          <i class="bi bi-calendar-plus"></i><span><time class="post-full-datetime" title="post-updated" itemprop="dateUpdated" datetime="2026-12-09T02:00:00.000Z">2026-12-09 周三 10:00:00 GMT+8</time></span>
         </div>
         <div class="post-categories meta-block">
           <i class="bi bi-folder2-open"></i><span itemprop="about" itemscope itemtype="http://schema.org/Thing"><a href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA/" itemprop="url" rel="index"><span itemprop="name">计算机</span></a></span><i class="bi bi-chevron-right"></i><span itemprop="about" itemscope itemtype="http://schema.org/Thing"><a href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E5%AD%97%E4%BD%93/" itemprop="url" rel="index"><span itemprop="name">字体</span></a></span>
@@ -365,6 +365,101 @@
 <p>更新（2022-02-26T09:51:25）：补充一下，浏览器的混排应该和 Emacs 是一样的，我刚才尝试了一下，我的博客行高固定是因为我给 <code>&lt;pre&gt;</code> 设置了 <code>line-height: 1.5</code>，这个大小超过了 Noto Sans CJK 的行高，如果删掉这一行，你就会发现含有 Noto Sans CJK 的行比只有 Monaco 的行要高很多。不过 Emacs 没办法像浏览器一样指定一个最小行高，只能是它自己根据这一行的字符计算行高，所以没什么比较好的解决办法。</p>
 <p>搞定这些之后，至少 Emacs 里面看起来比较顺眼了。</p>
 <p><img src="/posts/Emacs-Monaco-Box-drawing-Character/3.png" alt="正常的样子"></p>
+<p>更新（2026-12-09）：我发现 Emacs 其实可以单独针对 box-drawing characters 设置字体，这样如果你在一些不好使用修改过的字体的平台比如 macOS 就可以解决这个问题。</p>
+<p>直接解决问题的代码非常简单，在你正常设置字体的函数最后加上针对 box-drawing characters 和 block elements 的设置即可，比如我的：</p>
+<figure data-raw="(defun alynx/clear-and-set-fallback-fonts ()
+  &quot;Clear fontset and set fallback fonts.&quot;
+  (dolist (charset '(han kana hangul symbol cjk-misc bopomofo))
+    ;; FIXME: Not sure why Emacs prefers Sarasa Fixed, even I add Noto Sans Mono
+    ;; CJK SC before it, I have to clear the list before adding fonts.
+    (set-fontset-font t charset nil)
+    ;; Prepend to the beginning of charset font lists.
+    (set-fontset-font t charset
+                      (font-spec :family (if (alynx/macosp)
+                                             &quot;Apple Color Emoji&quot;
+                                           &quot;Noto Color Emoji&quot;))
+                      nil 'prepend)
+    (set-fontset-font t charset
+                      (font-spec :family (if (alynx/macosp)
+                                             &quot;PingFang SC&quot;
+                                           &quot;Noto Sans Mono CJK SC&quot;))
+                      nil 'prepend)
+    (set-fontset-font t charset
+                      (font-spec :family &quot;Monaco&quot;)
+                      nil 'prepend))
+  ;; Fix Monaco box-drawing characters and block elements (`▀▄█░▒▓` ) on macOS.
+  (when (alynx/macosp)
+    (set-fontset-font t '(#x2500 . #x257F)
+                      (font-spec :family &quot;Menlo&quot;))
+    (set-fontset-font t '(#x2580 . #x259F)
+                      (font-spec :family &quot;Menlo&quot;))))
+" class="code-block"><pre class="code"><code>(defun alynx/clear-and-set-fallback-fonts ()
+  "Clear fontset and set fallback fonts."
+  (dolist (charset '(han kana hangul symbol cjk-misc bopomofo))
+    ;; FIXME: Not sure why Emacs prefers Sarasa Fixed, even I add Noto Sans Mono
+    ;; CJK SC before it, I have to clear the list before adding fonts.
+    (set-fontset-font t charset nil)
+    ;; Prepend to the beginning of charset font lists.
+    (set-fontset-font t charset
+                      (font-spec :family (if (alynx/macosp)
+                                             "Apple Color Emoji"
+                                           "Noto Color Emoji"))
+                      nil 'prepend)
+    (set-fontset-font t charset
+                      (font-spec :family (if (alynx/macosp)
+                                             "PingFang SC"
+                                           "Noto Sans Mono CJK SC"))
+                      nil 'prepend)
+    (set-fontset-font t charset
+                      (font-spec :family "Monaco")
+                      nil 'prepend))
+  ;; Fix Monaco box-drawing characters and block elements (`▀▄█░▒▓` ) on macOS.
+  (when (alynx/macosp)
+    (set-fontset-font t '(#x2500 . #x257F)
+                      (font-spec :family "Menlo"))
+    (set-fontset-font t '(#x2580 . #x259F)
+                      (font-spec :family "Menlo"))))
+</code></pre></figure>
+<p>但是要注意，为什么是函数呢？直接调用不行吗？因为对于使用 daemon 和 <code>emacsclient</code> 的场景，启动时还没有 frame，这些字体相关的设置会被忽略，因此必须用函数添加到 <code>after-make-frame-functions</code> 这个 hook 才可以：</p>
+<figure data-raw="(if (daemonp)
+    (add-hook 'after-make-frame-functions
+              (lambda (frame)
+                (select-frame frame)
+                (alynx/clear-and-set-fallback-fonts)))
+  (alynx/clear-and-set-fallback-fonts))
+" class="code-block"><pre class="code"><code>(if (daemonp)
+    (add-hook 'after-make-frame-functions
+              (lambda (frame)
+                (select-frame frame)
+                (alynx/clear-and-set-fallback-fonts)))
+  (alynx/clear-and-set-fallback-fonts))
+</code></pre></figure>
+<p>除此之外，还有一个坑是默认的 <code>display-fill-column-indicator</code>，首先它不遵守我们前面设置的字体 fallback 顺序，因此必须强制给它设置字体，而且切换主题的时候必须重新设置，否则它不会跟随主题变色：</p>
+<figure data-raw="  ;; HACK: `display-fill-column-indicator` does not follow fontset fallback,
+  ;; force it to use Menlo.
+  (when (alynx/macosp)
+    (set-face-attribute 'fill-column-indicator nil :family &quot;Menlo&quot;)
+    ;; We have to redo this each time we toggle theme.
+    (add-hook 'enable-theme-functions
+              (lambda (theme)
+                (set-face-attribute 'fill-column-indicator nil :family &quot;Menlo&quot;))))
+" class="code-block"><pre class="code"><code>  ;; HACK: `display-fill-column-indicator` does not follow fontset fallback,
+  ;; force it to use Menlo.
+  (when (alynx/macosp)
+    (set-face-attribute 'fill-column-indicator nil :family "Menlo")
+    ;; We have to redo this each time we toggle theme.
+    (add-hook 'enable-theme-functions
+              (lambda (theme)
+                (set-face-attribute 'fill-column-indicator nil :family "Menlo"))))
+</code></pre></figure>
+<p>但是更坑的是，如果 <code>display-fill-column-indicator</code> 检测到你给 box-drawing characters 设置了 default 之外的 font face，它会回退到短竖线！我不知道这个设计除了给我添麻烦还有什么用，但总之必须强制指定它用 box-drawing characters 里的竖线而非短竖线：</p>
+<p>``
+;; HACK: <code>display-fill-column-indicator</code> uses ASCII <code>|</code> when it finds the
+;; box-drawing character cannot be drawn with the default font. This is silly.
+(setq-default display-fill-column-indicator-character ?│)</p>
+<figure data-raw="
+" class="code-block"><pre class="code"><code>
+</code></pre></figure>
 
     </main>
     <footer class="post-footer">
@@ -546,4 +641,4 @@
 
   </body>
 </html>
-<!-- Page built by Hikaru v1.21.5 at 2026-12-05T07:15:51.693Z. -->
+<!-- Page built by Hikaru v1.21.5 at 2026-12-09T02:01:09.178Z. -->

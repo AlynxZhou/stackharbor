@@ -3,7 +3,7 @@ title: Emacs 和 Monaco 字体和 Box-drawing Character
 layout: post
 #comment: true
 created: 2022-02-20T20:53:00
-updated: 2022-02-26T09:51:25
+updated: 2026-12-09T10:00:00
 categories:
   - 计算机
   - 字体
@@ -73,3 +73,69 @@ tags:
 搞定这些之后，至少 Emacs 里面看起来比较顺眼了。
 
 ![正常的样子](3.png)
+
+更新（2026-12-09）：我发现 Emacs 其实可以单独针对 box-drawing characters 设置字体，这样如果你在一些不好使用修改过的字体的平台比如 macOS 就可以解决这个问题。
+
+直接解决问题的代码非常简单，在你正常设置字体的函数最后加上针对 box-drawing characters 和 block elements 的设置即可，比如我的：
+
+
+```
+(defun alynx/clear-and-set-fallback-fonts ()
+  "Clear fontset and set fallback fonts."
+  (dolist (charset '(han kana hangul symbol cjk-misc bopomofo))
+    ;; FIXME: Not sure why Emacs prefers Sarasa Fixed, even I add Noto Sans Mono
+    ;; CJK SC before it, I have to clear the list before adding fonts.
+    (set-fontset-font t charset nil)
+    ;; Prepend to the beginning of charset font lists.
+    (set-fontset-font t charset
+                      (font-spec :family (if (alynx/macosp)
+                                             "Apple Color Emoji"
+                                           "Noto Color Emoji"))
+                      nil 'prepend)
+    (set-fontset-font t charset
+                      (font-spec :family (if (alynx/macosp)
+                                             "PingFang SC"
+                                           "Noto Sans Mono CJK SC"))
+                      nil 'prepend)
+    (set-fontset-font t charset
+                      (font-spec :family "Monaco")
+                      nil 'prepend))
+  ;; Fix Monaco box-drawing characters and block elements (`▀▄█░▒▓` ) on macOS.
+  (when (alynx/macosp)
+    (set-fontset-font t '(#x2500 . #x257F)
+                      (font-spec :family "Menlo"))
+    (set-fontset-font t '(#x2580 . #x259F)
+                      (font-spec :family "Menlo"))))
+```
+
+但是要注意，为什么是函数呢？直接调用不行吗？因为对于使用 daemon 和 `emacsclient` 的场景，启动时还没有 frame，这些字体相关的设置会被忽略，因此必须用函数添加到 `after-make-frame-functions` 这个 hook 才可以：
+
+```
+(if (daemonp)
+    (add-hook 'after-make-frame-functions
+              (lambda (frame)
+                (select-frame frame)
+                (alynx/clear-and-set-fallback-fonts)))
+  (alynx/clear-and-set-fallback-fonts))
+```
+
+除此之外，还有一个坑是默认的 `display-fill-column-indicator`，首先它不遵守我们前面设置的字体 fallback 顺序，因此必须强制给它设置字体，而且切换主题的时候必须重新设置，否则它不会跟随主题变色：
+
+```
+  ;; HACK: `display-fill-column-indicator` does not follow fontset fallback,
+  ;; force it to use Menlo.
+  (when (alynx/macosp)
+    (set-face-attribute 'fill-column-indicator nil :family "Menlo")
+    ;; We have to redo this each time we toggle theme.
+    (add-hook 'enable-theme-functions
+              (lambda (theme)
+                (set-face-attribute 'fill-column-indicator nil :family "Menlo"))))
+```
+
+但是更坑的是，如果 `display-fill-column-indicator` 检测到你给 box-drawing characters 设置了 default 之外的 font face，它会回退到短竖线！我不知道这个设计除了给我添麻烦还有什么用，但总之必须强制指定它用 box-drawing characters 里的竖线而非短竖线：
+
+``
+;; HACK: `display-fill-column-indicator` uses ASCII `|` when it finds the
+;; box-drawing character cannot be drawn with the default font. This is silly.
+(setq-default display-fill-column-indicator-character ?│)
+```
